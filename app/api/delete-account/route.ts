@@ -158,8 +158,7 @@ export async function POST() {
   if (!response.ok) {
     console.error(
       "Account deletion backend failed:",
-      response.status,
-      data
+      response.status
     );
 
     return NextResponse.json(
@@ -185,7 +184,7 @@ export async function POST() {
   ) {
     console.error(
       "Unexpected account deletion response:",
-      data
+      response.status
     );
 
     return NextResponse.json(
