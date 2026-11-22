@@ -3,11 +3,13 @@
 import {
   Show,
   SignInButton,
+  SignOutButton,
   UserButton,
   useReverification,
 } from "@clerk/nextjs";
 
 import React from "react";
+import Link from "next/link";
 
 
 export function DeleteAccountClient() {
@@ -131,7 +133,7 @@ export function DeleteAccountClient() {
       setDeleted(true);
 
       setConfirmation("");
-    } catch (error) {
+    } catch {
       /*
        * Keine internen Backend-Details
        * im UI offenlegen.
@@ -166,19 +168,15 @@ export function DeleteAccountClient() {
         </div>
 
         <h2>
-          Dein Tradent-Account wurde gelöscht
+          Dein Trignal-Account wurde gelöscht
         </h2>
 
         <p>
-          Dein Tradent-Konto und die damit
-          verbundenen App-Daten wurden
-          dauerhaft aus dem Tradent-System
-          entfernt.
+          Dein Anmeldekonto wurde gelöscht. Die zugehörigen App-Daten werden anschließend automatisch bereinigt. Die Verarbeitung bei weiteren Anbietern kann länger dauern.
         </p>
 
         <p>
-          Du musst nichts weiter tun, um
-          deinen Tradent-Account zu löschen.
+          Du musst keine weitere Löschanfrage stellen. Gesetzliche Aufbewahrungspflichten und Sicherungsfristen bleiben unberührt.
         </p>
 
         <div className="subscription-note">
@@ -197,17 +195,17 @@ export function DeleteAccountClient() {
           <p>
             Prüfe deshalb deine Abonnements
             im jeweiligen Store und kündige
-            Tradent dort zusätzlich, falls
+            Trignal dort zusätzlich, falls
             das Abonnement noch aktiv ist.
           </p>
         </div>
 
-        <a
+        <Link
           className="account-button account-link-button"
           href="/"
         >
-          Zur Tradent-Startseite
-        </a>
+          Zur Trignal-Startseite
+        </Link>
       </section>
     );
   }
@@ -223,7 +221,7 @@ export function DeleteAccountClient() {
 
           <p>
             Melde dich mit deinem
-            bestehenden Tradent-Konto an,
+            bestehenden Trignal-Konto an,
             um den Löschprozess zu starten.
           </p>
 
@@ -239,7 +237,7 @@ export function DeleteAccountClient() {
               className="account-button"
               type="button"
             >
-              Mit Tradent-Konto anmelden
+              Mit Trignal-Konto anmelden
             </button>
           </SignInButton>
         </section>
@@ -256,11 +254,16 @@ export function DeleteAccountClient() {
 
               <p>
                 Du bist mit deinem
-                Tradent-Konto angemeldet.
+                Trignal-Konto angemeldet.
               </p>
             </div>
 
-            <UserButton />
+            <div className="account-user-actions">
+              <UserButton />
+              <SignOutButton redirectUrl="/delete-account">
+                <button type="button" className="account-button sign-out-button" disabled={isDeleting}>Abmelden</button>
+              </SignOutButton>
+            </div>
           </div>
 
 
@@ -272,7 +275,7 @@ export function DeleteAccountClient() {
 
             <p>
               Bei der Löschung werden die
-              mit deinem Tradent-Konto
+              mit deinem Trignal-Konto
               verbundenen personenbezogenen
               App-Daten dauerhaft entfernt.
             </p>
@@ -284,7 +287,7 @@ export function DeleteAccountClient() {
 
               <li>
                 offene, geschlossene und
-                gespeicherte Tradent-Trades
+                gespeicherte Trignal-Trades
               </li>
 
               <li>
@@ -293,7 +296,7 @@ export function DeleteAccountClient() {
               </li>
 
               <li>
-                Push-bezogene Tradent-Daten
+                Push-bezogene Trignal-Daten
               </li>
 
               <li>
@@ -306,7 +309,7 @@ export function DeleteAccountClient() {
               </li>
 
               <li>
-                Tradents gespeicherter
+                Trignals gespeicherter
                 Abonnement-/Entitlement-State
               </li>
 
@@ -323,7 +326,7 @@ export function DeleteAccountClient() {
 
               <p>
                 Das Löschen deines
-                Tradent-Accounts bedeutet
+                Trignal-Accounts bedeutet
                 nicht automatisch, dass ein
                 noch aktives Abonnement bei
                 Apple oder Google gekündigt

@@ -1,208 +1,49 @@
 import {
   auth,
+  clerkClient,
   reverificationErrorResponse,
 } from "@clerk/nextjs/server";
 
-import {
-  NextResponse,
-} from "next/server";
+import { NextResponse } from "next/server";
 
-
-const supabaseUrl =
-  process.env.SUPABASE_URL;
-
-const supabasePublishableKey =
-  process.env.SUPABASE_PUBLISHABLE_KEY;
-
-
+/*
+ * Kontoloeschung ueber die Website (Stand 22.11.2026, nach Etappe F).
+ *
+ * Die Server-Funktion clerk-account-security-min nimmt seit Etappe F nur noch
+ * Anfragen der App ueber das Gateway mit Geraetenachweis an. Eine Website kann
+ * diesen Nachweis nicht liefern. Deshalb loescht die Website das Konto direkt
+ * bei Clerk (serverseitig, nur das eigene, frisch bestaetigte Konto).
+ *
+ * Clerk meldet danach "user.deleted" an clerk-session-events-min. Diese Funktion
+ * prueft, dass das Konto bei Clerk wirklich weg ist, loescht die App-Daten und
+ * legt den Auftrag fuer RevenueCat an (gleicher Weg wie bei der Loeschung im
+ * Clerk-Dashboard). Es werden keine Supabase-Schluessel mehr gebraucht.
+ */
 export async function POST() {
-  if (
-    !supabaseUrl ||
-    !supabasePublishableKey
-  ) {
-    console.error(
-      "Missing Supabase server environment variables"
-    );
+  const { isAuthenticated, userId, has } = await auth();
 
-    return NextResponse.json(
-      {
-        error:
-          "server_configuration_error",
-      },
-      {
-        status: 500,
-      }
-    );
+  if (!isAuthenticated || !userId) {
+    return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
 
-
-  const {
-    isAuthenticated,
-    getToken,
-    has,
-  } =
-    await auth();
-
-
-  if (!isAuthenticated) {
-    return NextResponse.json(
-      {
-        error:
-          "unauthorized",
-      },
-      {
-        status: 401,
-      }
-    );
-  }
-
-
-  /*
-   * Muss zu clerk-account-security-min passen:
-   *
-   * first_factor maximal 5 Minuten alt.
-   */
-  const sufficientlyRecent =
-    has({
-      reverification: {
-        level:
-          "first_factor",
-
-        afterMinutes:
-          5,
-      },
-    });
-
+  // Wie in der App: Identitaet muss in den letzten 5 Minuten bestaetigt worden sein.
+  const sufficientlyRecent = has({
+    reverification: { level: "multi_factor", afterMinutes: 5 },
+  });
 
   if (!sufficientlyRecent) {
-    /*
-     * strict_mfa erzwingt eine starke
-     * Reverification.
-     *
-     * Falls der User keinen zweiten Faktor
-     * besitzt, kann Clerk auf first_factor
-     * zurückfallen.
-     */
-    return reverificationErrorResponse(
-      "strict_mfa"
-    );
+    // strict_mfa: zweiter Faktor, falls vorhanden; sonst erster Faktor.
+    return reverificationErrorResponse("strict_mfa");
   }
-
-
-  const token =
-    await getToken();
-
-
-  if (!token) {
-    return NextResponse.json(
-      {
-        error:
-          "missing_session_token",
-      },
-      {
-        status: 401,
-      }
-    );
-  }
-
-
-  const response =
-    await fetch(
-      `${supabaseUrl}/functions/v1/clerk-account-security-min`,
-      {
-        method:
-          "POST",
-
-        headers: {
-          Authorization:
-            `Bearer ${token}`,
-
-          apikey:
-            supabasePublishableKey,
-
-          "Content-Type":
-            "application/json",
-        },
-
-        body:
-          JSON.stringify({
-            action:
-              "delete_account",
-          }),
-
-        cache:
-          "no-store",
-      }
-    );
-
-
-  let data:
-    Record<string, unknown>;
 
   try {
-    data =
-      await response.json();
+    const client = await clerkClient();
+    // Nur die eigene, aus der geprueften Sitzung stammende Konto-ID. Kein Wert aus der Anfrage.
+    await client.users.deleteUser(userId);
   } catch {
-    return NextResponse.json(
-      {
-        error:
-          "invalid_backend_response",
-      },
-      {
-        status: 502,
-      }
-    );
+    console.error("Account deletion failed at Clerk");
+    return NextResponse.json({ error: "account_delete_failed" }, { status: 502 });
   }
 
-
-  if (!response.ok) {
-    console.error(
-      "Account deletion backend failed:",
-      response.status
-    );
-
-    return NextResponse.json(
-      {
-        error:
-          typeof data.error ===
-          "string"
-            ? data.error
-            : "account_delete_failed",
-      },
-      {
-        status:
-          response.status,
-      }
-    );
-  }
-
-
-  if (
-    data.ok !== true ||
-    data.status !==
-      "account_deleted"
-  ) {
-    console.error(
-      "Unexpected account deletion response:",
-      response.status
-    );
-
-    return NextResponse.json(
-      {
-        error:
-          "unexpected_backend_response",
-      },
-      {
-        status: 502,
-      }
-    );
-  }
-
-
-  return NextResponse.json({
-    ok: true,
-
-    status:
-      "account_deleted",
-  });
+  return NextResponse.json({ ok: true, status: "account_deleted" });
 }

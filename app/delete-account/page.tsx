@@ -5,10 +5,10 @@ import {
 
 export const metadata = {
   title:
-    "Tradent-Account löschen",
+    "Trignal-Account löschen",
 
   description:
-    "Tradent-Account innerhalb oder außerhalb der App sicher und dauerhaft löschen.",
+    "Trignal-Account innerhalb oder außerhalb der App sicher und dauerhaft löschen.",
 };
 
 
@@ -16,13 +16,13 @@ export default function DeleteAccountPage() {
   return (
     <article className="legal-page">
       <h1>
-        Tradent-Account löschen
+        Trignal-Account löschen
       </h1>
 
       <p>
         Du kannst deinen
-        Tradent-Account jederzeit direkt
-        innerhalb der Tradent-App löschen.
+        Trignal-Account jederzeit direkt
+        innerhalb der Trignal-App löschen.
       </p>
 
       <p>
