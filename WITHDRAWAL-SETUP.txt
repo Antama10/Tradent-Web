@@ -1,0 +1,62 @@
+Rücktrittsformular – freigegebener Veröffentlichungsstand, 01.12.2026
+
+NICHT VERÖFFENTLICHT. Kein Git-Push und kein Vercel-Deployment durchführen,
+bevor Andreas die Veröffentlichung ausdrücklich freigibt.
+
+Seiten:
+  /withdrawal           Deutsch
+  /withdrawal?lang=en   Englisch
+Sprachwechsel ist auch auf der Seite möglich. Keine Anmeldung erforderlich.
+Kein Link im Fußbereich. Beide Sprachfassungen bleiben über die direkte Adresse erreichbar.
+Die Seite setzt robots: noindex, nofollow. Dies ist kein Zugangsschutz.
+
+Öffentliche Konfiguration für lokale Entwicklung in .env.development.local:
+  NEXT_PUBLIC_TURNSTILE_SITE_KEY=0x4AAAAAAGVo2i3r0oSRSS0b
+  NEXT_PUBLIC_WITHDRAWAL_ENDPOINT=https://pigpurrddfxeuiecdary.supabase.co/functions/v1/withdrawal-web-min
+Bestehende .env / .env.local wurden weder geöffnet noch verändert.
+Keine geheimen Schlüssel für diese Seite erforderlich.
+
+Konfiguration für die Bereitstellung und spätere Anpassungen:
+- Für den versteckten Test steht in app/content/withdrawal.ts nur ein neutraler
+  Hinweis (Deutsch/Englisch). Die vorherigen Rechtstext-Platzhalter werden nicht angezeigt.
+  Endgültige Kanzleitexte können später an dieser Stelle ergänzt werden.
+- Die zwei öffentlichen Variablen im passenden Vercel-Build-Environment setzen.
+  NEXT_PUBLIC-Werte werden beim Build fest eingebaut. Eine spätere Änderung
+  des Endpunkts erfordert einen neuen Website-Build.
+- Testprojekt oder später bestätigten Produktions-Endpunkt bewusst wählen.
+- Erlaubte Ursprünge des Servers: https://trignal.app und https://www.trignal.app.
+  localhost und Vercel-Preview-Domains sind nicht freigegeben. Lokale echte
+  Übermittlungen sind deshalb kein vollständiger End-to-End-Test.
+- Turnstile muss für die verwendete Domain freigeschaltet sein.
+- Nach Freigabe mit einer abgestimmten Test-Erklärung auch E-Mail-Eingang prüfen.
+Die Seite bleibt bis zur Freigabe lokal; robots noindex ist nur ergänzend und
+keine Veröffentlichungssperre.
+
+Verhalten:
+- Direkter Browser-POST an die konfigurierte Funktion, ohne Cookies,
+  Authorization-/API-Schlüssel und ohne eigene Website-API-Route.
+- Die bereits vorhandene globale Clerk-Einbindung der Website bleibt bestehen;
+  das Formular liest keine Clerk-Sitzung und erfordert keine Anmeldung.
+- Name, E-Mail, Vertrag, Turnstile-Token und Erklärungs-ID bleiben ausschließlich
+  im Arbeitsspeicher der Seite bis zur Übermittlung/Bestätigung bzw. zum Schließen.
+  Kein Local-/Session-Storage, keine Eingaben in URLs, keine Konsolenprotokolle
+  oder Weitergabe der Formulardaten an Analyse-Dienste durch den Formularcode.
+- Automatische Browser-Vervollständigung wird deaktiviert; Browser/Erweiterungen
+  können ihre eigenen Einstellungen trotzdem anwenden.
+- Unveränderte Erklärung: dieselbe UUID und Sprache bei Wiederholung.
+  Geänderte Eingaben: neue UUID. Nach bestätigtem Erfolg ist eine neue Erklärung
+  nur über den ausdrücklichen Knopf möglich. Neuladen verliert den Zustand,
+  da absichtlich keine Browser-Speicherung erfolgt.
+- Jede Übermittlung erhält ein neues Turnstile-Token. Keine automatischen
+  Wiederholungen einer Rücktrittserklärung; Doppelklicks werden gesperrt.
+- Erfolgszeitpunkt stammt ausschließlich aus received_at des Servers.
+- Sprache: regionaler navigator.language-Wert, wenn passend zur gewählten
+  Seitensprache, sonst de/en. Bei Wiederholungen bleibt die ursprüngliche Sprache.
+- Bei Fehlern bleibt support@trignal.app direkt erreichbar, ohne vorbefüllte
+  personenbezogene Daten in der mailto-Adresse.
+
+Lokale Prüfung:
+  node --test tests/withdrawal.test.cjs
+  npx tsc --noEmit --incremental false
+Die Szenarien verwenden simulierte Antworten, keinen echten Serverversand.
+Keine zusätzlichen Pakete installiert.
