@@ -19,8 +19,44 @@ import { NextResponse } from "next/server";
  * legt den Auftrag fuer RevenueCat an (gleicher Weg wie bei der Loeschung im
  * Clerk-Dashboard). Es werden keine Supabase-Schluessel mehr gebraucht.
  */
+// Best effort only: neither token retrieval nor the notice endpoint may block deletion.
+async function queueAccountDeletionNotice(getToken: () => Promise<string | null>) {
+  let timeout: ReturnType<typeof setTimeout> | undefined;
+  try {
+    const endpoint = process.env.ACCOUNT_DELETION_NOTICE_ENDPOINT;
+    if (!endpoint) return;
+    const controller = new AbortController();
+    await Promise.race([
+      (async () => {
+        const token = await getToken();
+        // A delayed token must not start a request after deletion has already continued.
+        if (!token || controller.signal.aborted) return;
+        await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+          body: "{}",
+          signal: controller.signal,
+          cache: "no-store",
+          redirect: "error",
+        });
+        // No status/body inspection and no token or response logging.
+      })(),
+      new Promise<void>((resolve) => {
+        timeout = setTimeout(() => { controller.abort(); resolve(); }, 5000);
+      }),
+    ]);
+  } catch {
+    // Missing token, network/HTTP problems or unavailable configuration never prevent deletion.
+  } finally {
+    if (timeout !== undefined) clearTimeout(timeout);
+  }
+}
+
 export async function POST() {
-  const { isAuthenticated, userId, has } = await auth();
+  const { isAuthenticated, userId, has, getToken } = await auth();
 
   if (!isAuthenticated || !userId) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
@@ -39,6 +75,7 @@ export async function POST() {
   try {
     const client = await clerkClient();
     // Nur die eigene, aus der geprueften Sitzung stammende Konto-ID. Kein Wert aus der Anfrage.
+    await queueAccountDeletionNotice(getToken);
     await client.users.deleteUser(userId);
   } catch {
     console.error("Account deletion failed at Clerk");

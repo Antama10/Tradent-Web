@@ -1,4 +1,5 @@
 import { OperatorDetails } from "./operator";
+import { ModelWithdrawalAppendix } from "./model-withdrawal-form";
 
 // Replace this component body with the final approved legal text.
 export function TermsContent() {
@@ -313,7 +314,7 @@ export function TermsContent() {
         sowie zwingende gesetzliche Rechte berücksichtigt.
       </p>
 
-      <h2>16. Gewährleistung und Haftung</h2>
+      <h2 id="gewaehrleistung">16. Gewährleistung und Haftung</h2>
 
       <p>
         Für Verbraucher gelten die zwingenden gesetzlichen
@@ -400,6 +401,7 @@ export function TermsContent() {
       <p>
         support@trignal.app
       </p>
+      <ModelWithdrawalAppendix />
     </article>
   );
 }

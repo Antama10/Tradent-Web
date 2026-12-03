@@ -8,10 +8,10 @@ export const withdrawalLegalContent = {
 
 export const withdrawalText = {
   de: {
-    eyebrow: "VERTRAG & SERVICE", title: "Rücktritt erklären",
+    eyebrow: "VERTRAG & SERVICE", title: "Vertrag widerrufen",
     formTitle: "Deine Rücktrittserklärung", required: "Alle drei Angaben sind erforderlich.",
     name: "Vollständiger Name", email: "E-Mail-Adresse", contract: "Bezeichnung des Vertrags", contractHint: "Zum Beispiel: Trignal Standard – monatliches Abonnement.",
-    declaration: "Hiermit erkläre ich den Rücktritt vom bezeichneten Vertrag.", submit: "Rücktritt bestätigen", sending: "Wird übermittelt …",
+    declaration: "Hiermit erkläre ich den Rücktritt vom bezeichneten Vertrag.", submit: "Widerruf bestätigen", sending: "Wird übermittelt …",
     privacy: "Informationen zur Verarbeitung deiner Angaben:", privacyLink: "Datenschutzerklärung",
     security: "Sicherheitsprüfung", checking: "Die Sicherheitsprüfung wird geladen …", verified: "Sicherheitsprüfung abgeschlossen.",
     retryCheck: "Sicherheitsprüfung wiederholen", checkUnavailable: "Die Sicherheitsprüfung ist derzeit nicht verfügbar. Du kannst deinen Rücktritt sofort per E-Mail erklären.",
@@ -27,7 +27,7 @@ export const withdrawalText = {
     reference: "Referenz deiner Erklärung", newDeclaration: "Weitere Erklärung beginnen",
   },
   en: {
-    eyebrow: "CONTRACT & SUPPORT", title: "Withdraw from your contract",
+    eyebrow: "CONTRACT & SUPPORT", title: "Withdraw from contract",
     formTitle: "Your withdrawal declaration", required: "All three fields are required.",
     name: "Full name", email: "Email address", contract: "Contract description", contractHint: "For example: Trignal Standard — monthly subscription.",
     declaration: "I hereby withdraw from the contract I have identified.", submit: "Confirm withdrawal", sending: "Submitting …",

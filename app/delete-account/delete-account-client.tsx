@@ -10,9 +10,11 @@ import {
 
 import React from "react";
 import Link from "next/link";
+import { accountDeletionConfirmation } from "../content/account-deletion";
 
 
 export function DeleteAccountClient() {
+  const [noticeLanguage, setNoticeLanguage] = React.useState<"de" | "en">("de");
   const [
     confirmation,
     setConfirmation,
@@ -130,6 +132,7 @@ export function DeleteAccountClient() {
       }
 
 
+      setNoticeLanguage(navigator.language.toLowerCase().startsWith("de") ? "de" : "en");
       setDeleted(true);
 
       setConfirmation("");
@@ -174,6 +177,8 @@ export function DeleteAccountClient() {
         <p>
           Dein Anmeldekonto wurde gelöscht. Die zugehörigen App-Daten werden anschließend automatisch bereinigt. Die Verarbeitung bei weiteren Anbietern kann länger dauern.
         </p>
+
+        <p lang={noticeLanguage}>{accountDeletionConfirmation[noticeLanguage]}</p>
 
         <p>
           Du musst keine weitere Löschanfrage stellen. Gesetzliche Aufbewahrungspflichten und Sicherungsfristen bleiben unberührt.

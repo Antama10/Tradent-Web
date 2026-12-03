@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState, type FormEvent } from "react";
+import { ModelWithdrawalFormLink } from "../content/model-withdrawal-form";
 import { withdrawalLegalContent, withdrawalText, type WithdrawalLanguage } from "../content/withdrawal";
 import { createWithdrawalClient, isWithdrawalEndpoint, type FieldErrors, type WithdrawalFields, type WithdrawalResult } from "./withdrawal-client";
 import { TurnstileWidget, type TurnstileHandle, type TurnstileStatus } from "./turnstile-widget";
@@ -86,6 +87,7 @@ export function WithdrawalForm({ initialLanguage }: { initialLanguage: Withdrawa
       </div>
     </div>
     <h1>{text.title}</h1><p>{legal.notice}</p>
+    <ModelWithdrawalFormLink language={language} />
 
     {success ? <div ref={resultBox} tabIndex={-1} role="status" className={`${styles.card} ${styles.success}`}>
       <h2>{text.success}</h2>
