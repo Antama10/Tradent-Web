@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const features = [
-  { number: "01", title: "Wahrscheinlichkeiten verstehen", text: "Vergleiche historische Marktkonstellationen und untersuche, wie häufig bestimmte Entwicklungen aufgetreten sind. Historische Häufigkeiten sind keine Vorhersagen." },
+  { number: "01", title: "Historische Häufigkeit verstehen", text: "Vergleiche historische Marktkonstellationen und untersuche, wie häufig bestimmte Entwicklungen aufgetreten sind. Historische Häufigkeiten sind keine Vorhersagen." },
   { number: "02", title: "Trades simulieren", text: "Plane Einstieg, Stop-Loss und Ziel. Verfolge deine simulierten Trades und vergleiche abgeschlossene Ergebnisse – mit fiktivem Gesamt-Score." },
   { number: "03", title: "Eigene Regeln verfolgen", text: "Kombiniere Bedingungen zu eigenen Regeln. Lass dich per Push informieren, wenn sie erfüllt sind – im Rahmen deines Tarifs und deiner Einstellungen." },
 ];
@@ -12,7 +12,7 @@ export default function HomePage() {
       <div className="hero-copy">
         <p className="eyebrow"><span className="status-dot" /> ANALYSE. SIMULATION. TRIGNAL.</p>
         <h1 id="hero-title">Muster erkennen.<br /><span>Szenarien testen.</span></h1>
-        <p className="hero-text">Wahrscheinlichkeiten, simulierte Trades und eigene Regeln mit Push. Trignal bringt deine Marktanalysen an einen Ort – ohne echtes Geld einzusetzen.</p>
+        <p className="hero-text">Historische Häufigkeit, simulierte Trades und eigene Regeln mit Push. Trignal bringt deine Marktanalysen an einen Ort – ohne echtes Geld einzusetzen.</p>
         <div className="hero-actions"><Link className="button button-primary" href="/pricing">Tarife entdecken <span aria-hidden="true">↗</span></Link><a className="button button-secondary" href="#funktionen">So funktioniert’s <span aria-hidden="true">↓</span></a></div>
         <p className="hero-note">Keine Anlageberatung. Keine echten Trades.</p>
       </div>

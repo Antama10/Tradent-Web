@@ -9,7 +9,6 @@ import {
 } from "@clerk/nextjs";
 
 import React from "react";
-import Link from "next/link";
 import { accountDeletionConfirmation } from "../content/account-deletion";
 
 
@@ -205,12 +204,13 @@ export function DeleteAccountClient() {
           </p>
         </div>
 
-        <Link
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Drop the Clerk runtime on return to the public site. */}
+        <a
           className="account-button account-link-button"
           href="/"
         >
           Zur Trignal-Startseite
-        </Link>
+        </a>
       </section>
     );
   }

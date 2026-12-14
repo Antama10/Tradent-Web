@@ -38,13 +38,12 @@ export function TermsContent() {
 
       <p>
         Trignal ist eine Analyse- und Simulationsanwendung für
-        Trades, Wahrscheinlichkeiten und Marktsignale.
+        Trades, historische Häufigkeiten und Marktsignale.
       </p>
 
       <p>
         Nutzer können insbesondere simulierte Trades anlegen,
-        historische beziehungsweise statistische
-        Wahrscheinlichkeiten abfragen, Marktsignale und
+        die historische Häufigkeit abfragen, Marktsignale und
         Indikatoren verwenden sowie – abhängig vom gewählten
         Tarif – weitere Analyse- und Benachrichtigungsfunktionen
         nutzen.
@@ -61,7 +60,7 @@ export function TermsContent() {
 
       <p>
         Die von Trignal bereitgestellten Informationen,
-        Wahrscheinlichkeiten, Signale, Indikatoren,
+        historischen Häufigkeiten, Signale, Indikatoren,
         Simulationen und sonstigen Auswertungen dienen
         ausschließlich Informations-, Analyse- und
         Simulationszwecken.
@@ -75,8 +74,8 @@ export function TermsContent() {
       </p>
 
       <p>
-        Aus historischen Daten, statistischen
-        Wahrscheinlichkeiten, Signalen oder simulierten
+        Aus historischen Daten, historischen Häufigkeiten,
+        Signalen oder simulierten
         Ergebnissen kann keine zukünftige Wertentwicklung
         garantiert werden.
       </p>
@@ -228,7 +227,7 @@ export function TermsContent() {
       <p>
         Je nach Tarif gelten unterschiedliche
         Nutzungsgrenzen, beispielsweise für offene Trades,
-        neue Trades pro Tag, Probability-Abfragen,
+        neue Trades pro Tag, Abfragen der historischen Häufigkeit,
         Push-Benachrichtigungen, gespeicherte Trades und
         bestimmte Regel-Funktionen.
       </p>
@@ -325,7 +324,7 @@ export function TermsContent() {
 
       <p>
         Trignal übernimmt keine Garantie dafür, dass
-        statistische Wahrscheinlichkeiten, Marktsignale,
+        historische Häufigkeiten, Marktsignale,
         Indikatoren oder Simulationsergebnisse zukünftige
         Marktentwicklungen vorhersagen.
       </p>
@@ -334,8 +333,8 @@ export function TermsContent() {
         Soweit gesetzlich zulässig, haftet der Anbieter
         nicht für wirtschaftliche Entscheidungen, die ein
         Nutzer außerhalb von Trignal allein auf Grundlage
-        von Analyse-, Signal-, Wahrscheinlichkeits- oder
-        Simulationsinformationen trifft.
+        von Analysen, Signalen, historischen Häufigkeiten oder
+        Simulationsergebnissen trifft.
       </p>
 
       <p>

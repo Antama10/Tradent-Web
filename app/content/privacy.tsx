@@ -29,7 +29,7 @@ export function PrivacyContent() {
 
       <p>
         Trignal ist eine Analyse- und Simulationsanwendung für
-        Trades, Wahrscheinlichkeiten und Marktsignale. Trignal
+        Trades, historische Häufigkeiten und Marktsignale. Trignal
         führt keine Echtgeld-Trades für Nutzer aus und verwahrt
         keine Kundengelder.
       </p>

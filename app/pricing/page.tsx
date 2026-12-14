@@ -3,56 +3,9 @@ export const metadata = {
 };
 
 const plans = [
-  {
-    name: "Free",
-    price: "0 €",
-    description: "Trignal kostenlos nutzen.",
-    features: [
-      "3 offene Trades",
-      "3 neue Trades pro Tag",
-      "3 Wahrscheinlichkeitsabfragen pro Tag",
-      "1 Push-Benachrichtigung pro Tag",
-      "5 dauerhaft gespeicherte Trades",
-      "3 Push-Subscriptions",
-      "3 gespeicherte eigene Regeln",
-      "1 aktive eigene Regel",
-      "Keine Wahrscheinlichkeits- und kombinierte Regeln",
-    ],
-  },
-  {
-    name: "Standard",
-    price: "Preis laut App Store / Google Play",
-    description: "Mehr Kapazität für die regelmäßige Nutzung.",
-    features: [
-      "6 offene Trades",
-      "6 neue Trades pro Tag",
-      "25 Wahrscheinlichkeitsabfragen pro Tag",
-      "6 Push-Benachrichtigungen pro Tag",
-      "50 dauerhaft gespeicherte Trades",
-      "6 Push-Subscriptions",
-      "3 gespeicherte eigene Regeln",
-      "2 aktive eigene Regeln",
-      "Geplant: 5 gleichzeitig aktive Regeln nach Freigabe",
-      "Wahrscheinlichkeits- und kombinierte Regeln verfügbar",
-    ],
-  },
-  {
-    name: "Pro",
-    price: "Preis laut App Store / Google Play",
-    description: "Die höchsten Trignal-Limits.",
-    features: [
-      "10 offene Trades",
-      "10 neue Trades pro Tag",
-      "50 Wahrscheinlichkeitsabfragen pro Tag",
-      "15 Push-Benachrichtigungen pro Tag",
-      "100 dauerhaft gespeicherte Trades",
-      "10 Push-Subscriptions",
-      "3 gespeicherte eigene Regeln",
-      "3 aktive eigene Regeln",
-      "Geplant: 8 gleichzeitig aktive Regeln nach Freigabe",
-      "Wahrscheinlichkeits- und kombinierte Regeln verfügbar",
-    ],
-  },
+  { name: "Free", price: "Kostenlos", open: 3, daily: 3, queries: 3, push: 1, saved: 3, active: 1, historical: false, trades: 5 },
+  { name: "Standard", price: "Preis laut App Store / Google Play", open: 6, daily: 6, queries: 25, push: 6, saved: 6, active: 6, historical: true, trades: 100 },
+  { name: "Pro", price: "Preis laut App Store / Google Play", open: 10, daily: 10, queries: 50, push: 15, saved: 10, active: 10, historical: true, trades: 200 },
 ];
 
 export default function PricingPage() {
@@ -78,22 +31,25 @@ export default function PricingPage() {
               {plan.price}
             </p>
 
-            <p>{plan.description}</p>
+            <p>{plan.historical
+              ? "Mit Bedingungen aus der historischen Häufigkeit in Eigenen Regeln"
+              : "Ohne Bedingungen aus der historischen Häufigkeit"}</p>
 
             <ul>
-              {plan.features.map(
-                (feature) => (
-                  <li key={feature}>
-                    {feature}
-                  </li>
-                )
-              )}
+              <li>Gleichzeitig offene Trades: {plan.open}</li>
+              <li>Neue Trades pro Tag: {plan.daily}</li>
+              <li>Abfragen „Historische Häufigkeit“ pro Tag: {plan.queries}</li>
+              <li>Push-Benachrichtigungen pro Tag: {plan.push}</li>
+              <li>Gespeicherte eigene Regeln: {plan.saved}</li>
+              <li>Gleichzeitig aktive eigene Regeln: {plan.active}</li>
+              <li>Bedingungen „Historische Häufigkeit“ und „Fallzahl“ in Eigenen Regeln: {plan.historical ? "Ja" : "Nein"}</li>
+              <li>Dauerhaft gespeicherte Trades: {plan.trades}</li>
             </ul>
           </section>
         ))}
       </div>
 
-      <p className="planned-note">Die Erweiterung auf 5 (Standard) beziehungsweise 8 (Pro) gleichzeitig aktive eigene Regeln ist geplant und noch nicht freigeschaltet. Bis dahin gelten die bisherigen Grenzen. Tageskontingente richten sich nach UTC.</p>
+      <p className="planned-note">Tageskontingente gelten pro Kalendertag (UTC).</p>
 
       <section className="pricing-information">
         <h2>Abonnements</h2>
